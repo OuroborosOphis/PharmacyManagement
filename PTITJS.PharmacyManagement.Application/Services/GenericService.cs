@@ -1,0 +1,59 @@
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using AutoMapper;
+using PTITJS.PharmacyManagement.Application.Dtos;
+using PTITJS.PharmacyManagement.Application.Interfaces;
+using PTITJS.PharmacyManagement.Domain.Entities;
+using PTITJS.PharmacyManagement.Domain.Repositories;
+
+namespace PTITJS.PharmacyManagement.Application.Services
+{
+    public class GenericService<TEntity, TDto> : IGenericService<TEntity, TDto>
+        where TEntity : BaseEntity
+        where TDto : BaseDto
+    {
+        private readonly IGenericRepository<TEntity> _repository;
+        private readonly IMapper _mapper;
+
+        public GenericService(IGenericRepository<TEntity> repo, IMapper mapper)
+        {
+            _repository = repo;
+            _mapper = mapper;
+        }
+
+        public async Task<TDto?> GetByIdAsync(int id)
+        {
+            var entity = await _repository.GetByIdAsync(id);
+            return entity == null ? default : _mapper.Map<TDto>(entity);
+        }
+
+        public async Task<IEnumerable<TDto>> GetAllAsync()
+        {
+            var list = await _repository.GetAllAsync();
+            return _mapper.Map<IEnumerable<TDto>>(list);
+        }
+
+        public async Task<TDto> CreateAsync(TDto dto)
+        {
+            var entity = _mapper.Map<TEntity>(dto);
+            await _repository.AddAsync(entity);
+            return _mapper.Map<TDto>(entity);
+        }
+
+        public async Task UpdateAsync(int id, TDto dto)
+        {
+            var existing = await _repository.GetByIdAsync(id);
+            if (existing == null) throw new KeyNotFoundException(nameof(id));
+            _mapper.Map(dto, existing);
+            await _repository.UpdateAsync(existing);
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var existing = await _repository.GetByIdAsync(id);
+            if (existing == null) throw new KeyNotFoundException(nameof(id));
+            await _repository.DeleteAsync(existing);
+        }
+    }
+}

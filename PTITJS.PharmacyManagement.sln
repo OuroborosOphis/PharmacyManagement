@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36212.18
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PTITJS.PharmacyManagement.WebAPI", "PTITJS.PharmacyManagement.WebAPI\PTITJS.PharmacyManagement.WebAPI.csproj", "{5443B7BE-5B6F-4778-A14A-DA0BE69850E7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PTITJS.PharmacyManagement.Domain", "PTITJS.PharmacyManagement.Domain\PTITJS.PharmacyManagement.Domain.csproj", "{E6AAF5E7-9B90-41E9-A5B1-EB17F9A0EB5F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PTITJS.PharmacyManagement.Infrastructure", "PTITJS.PharmacyManagement.Infrastructure\PTITJS.PharmacyManagement.Infrastructure.csproj", "{6A9CDDBC-F515-4797-AC2C-33A41A975253}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PTITJS.PharmacyManagement.Application", "PTITJS.PharmacyManagement.Application\PTITJS.PharmacyManagement.Application.csproj", "{E2E27772-AF39-4FBB-9B2F-43309FDAD88E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5443B7BE-5B6F-4778-A14A-DA0BE69850E7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5443B7BE-5B6F-4778-A14A-DA0BE69850E7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5443B7BE-5B6F-4778-A14A-DA0BE69850E7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5443B7BE-5B6F-4778-A14A-DA0BE69850E7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E6AAF5E7-9B90-41E9-A5B1-EB17F9A0EB5F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E6AAF5E7-9B90-41E9-A5B1-EB17F9A0EB5F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E6AAF5E7-9B90-41E9-A5B1-EB17F9A0EB5F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E6AAF5E7-9B90-41E9-A5B1-EB17F9A0EB5F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6A9CDDBC-F515-4797-AC2C-33A41A975253}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6A9CDDBC-F515-4797-AC2C-33A41A975253}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6A9CDDBC-F515-4797-AC2C-33A41A975253}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6A9CDDBC-F515-4797-AC2C-33A41A975253}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E2E27772-AF39-4FBB-9B2F-43309FDAD88E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E2E27772-AF39-4FBB-9B2F-43309FDAD88E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E2E27772-AF39-4FBB-9B2F-43309FDAD88E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E2E27772-AF39-4FBB-9B2F-43309FDAD88E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6CFA3EE3-BBE3-407E-A6AE-A2D298DB61FE}
+	EndGlobalSection
+EndGlobal
