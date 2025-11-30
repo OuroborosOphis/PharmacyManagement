@@ -1,5 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using AutoMapper;
+using PTITJS.PharmacyManagement.Application.Services.Interfaces;
+using PTITJS.PharmacyManagement.Application.Services.Implementations;
 
 namespace PTITJS.PharmacyManagement.Application
 {
@@ -7,10 +9,9 @@ namespace PTITJS.PharmacyManagement.Application
     {
         public static IServiceCollection AddApplication(this IServiceCollection services)
         {
-            // Register AutoMapper using manual profile registration to avoid requiring
-            // AutoMapper.Extensions package in this project.
             services.AddAutoMapper(cfg => cfg.AddProfile<Mapping.MappingProfile>());
-            services.AddScoped(typeof(Interfaces.IGenericService<,>), typeof(Services.GenericService<,>));
+            services.AddScoped<IMedicineService, MedicineService>();
+            services.AddScoped<IUserService, UserService>();
             return services;
         }
     }

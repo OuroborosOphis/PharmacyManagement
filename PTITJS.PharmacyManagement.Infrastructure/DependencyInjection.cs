@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
-using PTITJS.PharmacyManagement.Domain.Repositories;
+// using PTITJS.PharmacyManagement.Domain.Repositories;
 
 namespace PTITJS.PharmacyManagement.Infrastructure
 {
@@ -9,10 +9,19 @@ namespace PTITJS.PharmacyManagement.Infrastructure
     {
         public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
         {
-            // For the template we use InMemory DB. Swap to SQL Server or PostgreSQL in real projects.
-            services.AddDbContext<Data.AppDbContext>(opt => opt.UseInMemoryDatabase("PharmacyDb"));
+            // use in memory
+            // services.AddDbContext<Data.PharmacyContext>(options =>
+            //     options.UseInMemoryDatabase("PharmacyDb"));
 
-            services.AddScoped(typeof(IGenericRepository<>), typeof(Repositories.GenericRepository<>));
+            // Register DbContext using configured connection string
+            services.AddDbContext<Data.PharmacyContext>(options =>
+                options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
+
+            // Generic repository registration (infrastructure)
+            services.AddScoped(typeof(Repositories.Interfaces.IGenericRepository<>), typeof(Repositories.GenericRepository<>));
+
+            // Unit of Work
+            services.AddScoped<UnitOfWork.Interfaces.IUnitOfWork, UnitOfWork.Implementations.UnitOfWork>();
 
             return services;
         }

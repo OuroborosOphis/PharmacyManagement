@@ -4,16 +4,16 @@ using System.Threading.Tasks;
 using PTITJS.PharmacyManagement.Application.Dtos;
 using PTITJS.PharmacyManagement.Domain.Entities;
 
-namespace PTITJS.PharmacyManagement.Application.Interfaces
+namespace PTITJS.PharmacyManagement.Application.Services.Interfaces
 {
     public interface IGenericService<TEntity, TDto>
         where TEntity : BaseEntity
-        where TDto : BaseDto
+        where TDto : class
     {
-        Task<TDto?> GetByIdAsync(int id);
+        Task<TDto?> GetByIdAsync(string id);
         Task<IEnumerable<TDto>> GetAllAsync();
         Task<TDto> CreateAsync(TDto dto);
-        Task UpdateAsync(int id, TDto dto);
-        Task DeleteAsync(int id);
+        Task UpdateAsync(string id, TDto dto);
+        Task DeleteAsync(string id);
     }
 }

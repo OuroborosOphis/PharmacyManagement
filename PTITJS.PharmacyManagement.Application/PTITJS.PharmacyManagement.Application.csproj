@@ -12,10 +12,9 @@
     <PackageReference Include="AutoMapper" Version="15.0.1" />
   </ItemGroup>
 
-
-
   <ItemGroup>
     <ProjectReference Include="..\PTITJS.PharmacyManagement.Domain\PTITJS.PharmacyManagement.Domain.csproj" />
+    <ProjectReference Include="..\PTITJS.PharmacyManagement.Infrastructure\PTITJS.PharmacyManagement.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

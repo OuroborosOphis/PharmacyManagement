@@ -2,6 +2,12 @@
 using Microsoft.EntityFrameworkCore;
 using PTITJS.PharmacyManagement.Infrastructure;
 using PTITJS.PharmacyManagement.Application;
+using PTITJS.PharmacyManagement.WebAPI.Middleware;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
+using System;
+using PTITJS.PharmacyManagement.WebAPI.Extensions;
 
 namespace PTITJS.PharmacyManagement.WebAPI
 {
@@ -15,15 +21,44 @@ namespace PTITJS.PharmacyManagement.WebAPI
 
             builder.Services.AddControllers();
             builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
+            builder.Services.AddSwaggerGen(options =>
+            {
+                options.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+                {
+                    Description = "JWT Authorization header using the Bearer scheme. Example: \"Authorization: Bearer {token}\"",
+                    Name = "Authorization",
+                    In = Microsoft.OpenApi.Models.ParameterLocation.Header,
+                    Type = Microsoft.OpenApi.Models.SecuritySchemeType.Http,
+                    Scheme = "bearer",
+                    BearerFormat = "JWT"
+                });
+
+                options.AddSecurityRequirement(new Microsoft.OpenApi.Models.OpenApiSecurityRequirement
+                {
+                    {
+                        new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+                        {
+                            Reference = new Microsoft.OpenApi.Models.OpenApiReference
+                            {
+                                Type = Microsoft.OpenApi.Models.ReferenceType.SecurityScheme,
+                                Id = "Bearer"
+                            }
+                        },
+                        new string[] {}
+                    }
+                });
+            });
 
             // Register application and infrastructure layers
             builder.Services.AddInfrastructure(builder.Configuration);
             builder.Services.AddApplication();
 
-            // Current user service to expose current request's user info to lower layers
+            // Configure JWT authentication (Extensions/JwtExtensions.cs)
+            builder.Services.AddJwtAuthentication(builder.Configuration);
+
+            // Current user: register concrete scoped holder and middleware will populate it.
             builder.Services.AddHttpContextAccessor();
-            builder.Services.AddScoped<Application.Common.ICurrentUserService, Common.CurrentUserService>();
+            builder.Services.AddScoped<Infrastructure.Common.CurrentUser>();
 
             var app = builder.Build();
 
@@ -33,6 +68,11 @@ namespace PTITJS.PharmacyManagement.WebAPI
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
+
+            app.UseAuthentication();
+
+            // Populate CurrentUser from the incoming request's claims, after authentication
+            app.UseMiddleware<CurrentUserMiddleware>();
 
             app.UseHttpsRedirection();
 

@@ -4,17 +4,17 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
-using PTITJS.PharmacyManagement.Domain.Repositories;
 using PTITJS.PharmacyManagement.Infrastructure.Data;
+using PTITJS.PharmacyManagement.Infrastructure.Repositories.Interfaces;
 
 namespace PTITJS.PharmacyManagement.Infrastructure.Repositories
 {
     public class GenericRepository<T> : IGenericRepository<T> where T : class
     {
-        private readonly AppDbContext _db;
+        private readonly PharmacyContext _db;
         private readonly DbSet<T> _set;
 
-        public GenericRepository(AppDbContext db)
+        public GenericRepository(PharmacyContext db)
         {
             _db = db;
             _set = _db.Set<T>();
@@ -42,10 +42,20 @@ namespace PTITJS.PharmacyManagement.Infrastructure.Repositories
             return await _set.ToListAsync();
         }
 
-        public async Task<T?> GetByIdAsync(int id)
+        public async Task<T?> GetByIdAsync(string id)
         {
-            // Generic find; assumes entity has key named Id or configured key
-            return await _set.FindAsync(id) as T;
+            if (string.IsNullOrEmpty(id))
+            {
+                return null;
+            }
+
+            if (Guid.TryParse(id, out var guid))
+            {
+                var found = await _set.FindAsync(guid);
+                return found;
+            }
+
+            return null;
         }
 
         public async Task UpdateAsync(T entity)

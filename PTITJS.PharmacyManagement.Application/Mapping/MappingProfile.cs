@@ -6,8 +6,8 @@ namespace PTITJS.PharmacyManagement.Application.Mapping
     {
         public MappingProfile()
         {
-            // Add your mappings here, for example:
             CreateMap<Domain.Entities.Medicine, Dtos.MedicineDto>().ReverseMap();
+            CreateMap<Domain.Entities.User, Dtos.UserDto>().ReverseMap();
         }
     }
 }

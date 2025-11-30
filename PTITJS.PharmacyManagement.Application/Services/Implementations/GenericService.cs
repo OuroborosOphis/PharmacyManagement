@@ -3,15 +3,15 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using AutoMapper;
 using PTITJS.PharmacyManagement.Application.Dtos;
-using PTITJS.PharmacyManagement.Application.Interfaces;
+using PTITJS.PharmacyManagement.Application.Services.Interfaces;
 using PTITJS.PharmacyManagement.Domain.Entities;
-using PTITJS.PharmacyManagement.Domain.Repositories;
+using PTITJS.PharmacyManagement.Infrastructure.Repositories.Interfaces;
 
 namespace PTITJS.PharmacyManagement.Application.Services
 {
     public class GenericService<TEntity, TDto> : IGenericService<TEntity, TDto>
         where TEntity : BaseEntity
-        where TDto : BaseDto
+        where TDto : class
     {
         private readonly IGenericRepository<TEntity> _repository;
         private readonly IMapper _mapper;
@@ -22,7 +22,7 @@ namespace PTITJS.PharmacyManagement.Application.Services
             _mapper = mapper;
         }
 
-        public async Task<TDto?> GetByIdAsync(int id)
+        public async Task<TDto?> GetByIdAsync(string id)
         {
             var entity = await _repository.GetByIdAsync(id);
             return entity == null ? default : _mapper.Map<TDto>(entity);
@@ -41,7 +41,7 @@ namespace PTITJS.PharmacyManagement.Application.Services
             return _mapper.Map<TDto>(entity);
         }
 
-        public async Task UpdateAsync(int id, TDto dto)
+        public async Task UpdateAsync(string id, TDto dto)
         {
             var existing = await _repository.GetByIdAsync(id);
             if (existing == null) throw new KeyNotFoundException(nameof(id));
@@ -49,7 +49,7 @@ namespace PTITJS.PharmacyManagement.Application.Services
             await _repository.UpdateAsync(existing);
         }
 
-        public async Task DeleteAsync(int id)
+        public async Task DeleteAsync(string id)
         {
             var existing = await _repository.GetByIdAsync(id);
             if (existing == null) throw new KeyNotFoundException(nameof(id));

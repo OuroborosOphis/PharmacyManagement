@@ -6,8 +6,11 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <!-- Infrastructure no longer directly references Application to avoid circular dependencies.
+       Application references Infrastructure so services can depend on UnitOfWork interfaces defined in Infrastructure. -->
+
   <ItemGroup>
-    <ProjectReference Include="..\PTITJS.PharmacyManagement.Application\PTITJS.PharmacyManagement.Application.csproj" />
+    <ProjectReference Include="..\PTITJS.PharmacyManagement.Domain\PTITJS.PharmacyManagement.Domain.csproj" />
   </ItemGroup>
 
   <ItemGroup>
@@ -22,6 +25,8 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="8.0.22" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="8.0.0" />
   </ItemGroup>
 
 </Project>

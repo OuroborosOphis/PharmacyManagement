@@ -86,3 +86,6 @@ launchSettings.json
 # obj and bin
 **/bin/
 **/obj/
+
+# migrations
+# **/Migrations/
