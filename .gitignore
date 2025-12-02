@@ -89,3 +89,5 @@ launchSettings.json
 
 # migrations
 # **/Migrations/
+
+scripts/

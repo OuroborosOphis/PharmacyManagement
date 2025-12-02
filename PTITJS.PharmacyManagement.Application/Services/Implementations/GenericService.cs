@@ -57,3 +57,5 @@ namespace PTITJS.PharmacyManagement.Application.Services
         }
     }
 }
+
+/* main, dev (1 người in charge), từng người */

@@ -2,7 +2,7 @@ using System;
 
 namespace PTITJS.PharmacyManagement.Domain.Entities
 {
-    public abstract class BaseEntity : IAuditable
+    public abstract class BaseEntity
     {
         public Guid Id { get; set; }
 

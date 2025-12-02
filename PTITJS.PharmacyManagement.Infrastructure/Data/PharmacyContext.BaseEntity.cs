@@ -10,7 +10,7 @@ namespace PTITJS.PharmacyManagement.Infrastructure.Data
     {
         public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
-            var entries = ChangeTracker.Entries<Domain.Entities.IAuditable>();
+            var entries = ChangeTracker.Entries<Domain.Entities.BaseEntity>();
             var currentUserId = _currentUser?.UserId;
 
             foreach (var entry in entries)

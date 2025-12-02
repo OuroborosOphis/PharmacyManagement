@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using PTITJS.PharmacyManagement.Infrastructure.Data;
 using PTITJS.PharmacyManagement.Infrastructure.Repositories.Interfaces;
 
-namespace PTITJS.PharmacyManagement.Infrastructure.Implementations.Repositories
+namespace PTITJS.PharmacyManagement.Infrastructure.Repositories.Implementations
 {
     public class GenericRepository<T> : IGenericRepository<T> where T : class
     {

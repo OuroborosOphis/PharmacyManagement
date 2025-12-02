@@ -2,7 +2,7 @@ using System;
 using System.Threading.Tasks;
 using PTITJS.PharmacyManagement.Domain.Entities;
 using PTITJS.PharmacyManagement.Infrastructure.Data;
-using PTITJS.PharmacyManagement.Infrastructure.Repositories;
+using PTITJS.PharmacyManagement.Infrastructure.Repositories.Implementations;
 using PTITJS.PharmacyManagement.Infrastructure.Repositories.Interfaces;
 using PTITJS.PharmacyManagement.Infrastructure.UnitOfWork.Interfaces;
 

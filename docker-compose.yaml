@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      SA_PASSWORD: "Password@123"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1435:1433" # Máy thật có SQL Server ở cổng 1433 -> đổi sang 1435 của máy thật
+    volumes:
+      - mssql-data-fs:/var/opt/mssql
+
+  migrator:
+    build:
+      context: .
+      dockerfile: tools/migrator/Dockerfile
+    environment:
+      SA_PASSWORD: "Password@123"
+      ACCEPT_EULA: "Y"
+    volumes:
+      - ./:/src:delegated
+    depends_on:
+      - db
+    # No default command: use `docker compose run --rm migrator <command>` to run migrations
+
+  webapi:
+    build:
+      context: .
+      dockerfile: PTITJS.PharmacyManagement.WebAPI/Dockerfile
+    image: ptitjs/pharmacy-webapi:local
+    ports:
+      - "5000:80"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      # Use the same SA password you set for the DB service
+      ConnectionStrings__DefaultConnection: "Server=db,1433;Database=PharmacyManagementDb;User Id=sa;Password=Password@123;TrustServerCertificate=True;MultipleActiveResultSets=true"
+      Jwt__Key: "ThisIsADevelopmentSecretKeyDontUseInProdChangeMe"
+    depends_on:
+      - db
+
+volumes:
+  mssql-data-fs:

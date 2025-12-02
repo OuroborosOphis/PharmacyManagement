@@ -1,7 +1,10 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
-// using PTITJS.PharmacyManagement.Domain.Repositories;
+ //using PTITJS.PharmacyManagement.Infrastructure;
+using PTITJS.PharmacyManagement.Infrastructure.Data;
+using PTITJS.PharmacyManagement.Infrastructure.Repositories.Interfaces;
+using PTITJS.PharmacyManagement.Infrastructure.Repositories.Implementations;
 
 namespace PTITJS.PharmacyManagement.Infrastructure
 {
@@ -14,11 +17,11 @@ namespace PTITJS.PharmacyManagement.Infrastructure
             //     options.UseInMemoryDatabase("PharmacyDb"));
 
             // Register DbContext using configured connection string
-            services.AddDbContext<Data.PharmacyContext>(options =>
+            services.AddDbContext<PharmacyContext>(options =>
                 options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
 
             // Generic repository registration (infrastructure)
-            services.AddScoped(typeof(Repositories.Interfaces.IGenericRepository<>), typeof(Repositories.GenericRepository<>));
+            services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
             // Unit of Work
             services.AddScoped<UnitOfWork.Interfaces.IUnitOfWork, UnitOfWork.Implementations.UnitOfWork>();
