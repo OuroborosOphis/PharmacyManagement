@@ -91,3 +91,6 @@ launchSettings.json
 # **/Migrations/
 
 scripts/
+
+# appsettings.json
+PTITJS.PharmacyManagement.WebAPI/appsettings.json
