@@ -1,0 +1,6 @@
+@PTITJS.PharmacyManagement.WebAPI_HostAddress = http://localhost:5125
+
+GET {{PTITJS.PharmacyManagement.WebAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

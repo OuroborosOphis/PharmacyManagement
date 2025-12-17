@@ -1,0 +1,98 @@
+# Visual Studio & Rider
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Bb]in/
+[Oo]bj/
+out/
+artifacts/
+
+# Visual Studio Code
+.vscode/
+.history/
+.github/
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+.nuget/packages/
+
+# Dotnet
+project.lock.json
+project.fragment.lock.json
+**/project.assets.json
+**/obj/**
+
+# Runtime & logs
+*.log
+*.pid
+logs/
+TestResults/
+*.trx
+
+# User secrets
+secrets.json
+secrets.*
+
+# Publish output
+publish/
+publish/**
+
+# Azure
+.azure/
+
+# Resharper
+_ReSharper*/
+*.DotSettings.user
+
+# JetBrains Rider
+*.sln.iml
+
+# Coverage results
+*.coverage
+*.Coverage
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Node / npm
+node_modules/
+npm-debug.log
+
+# Temporary
+tmp/
+temp/
+
+# Local environment files
+*.local.settings.json
+launchSettings.json
+
+# Ignore generated files
+*.g.cs
+*.g.i.cs
+
+# VS Code settings
+.vscode/
+.editorconfig
+.pu/
+
+# obj and bin
+**/bin/
+**/obj/
+
+# migrations
+# **/Migrations/
+
+scripts/
+
+# appsettings.json
+PTITJS.PharmacyManagement.WebAPI/appsettings.json
+scripts/
